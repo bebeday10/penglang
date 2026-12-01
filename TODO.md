@@ -178,7 +178,7 @@
     - tolerances
     - math game
     - fractions
-- [ ] v1.5.0 - actions and farms, agents
+- [ ] v1.5.0 - actions and farms, ~~agents~~ (*Demolished in v1.4.0*)
   - actions:
     - base action
     - say action

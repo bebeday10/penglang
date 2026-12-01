@@ -48,3 +48,12 @@ def save_infinite_variables(file_globals: dict):
     load_infinite_variables(file_globals)
     with open(save_area, "wb") as f:
         p.dump(inf_vars, f)
+
+def type_annotate_infinite_variables(file_globals: dict):
+    inf_vars = find_infinite_variables(file_globals)
+    annotations = "import penglang.modules.penginfinitevariables as piv\n"
+
+    for name, annotation in inf_vars.items():
+        annotations += f"{name}: piv.PenguinInfiniteVariable[{type(annotation).__name__ if annotation is not None else "None"}]\n"
+
+    return annotations
