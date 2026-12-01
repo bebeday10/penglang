@@ -10,7 +10,7 @@
 
 from typing import Iterable
 from copy import deepcopy
-from .. import penglang as pl
+from ... import penglang as pl
 
 
 def reverse_speech(speech: str) -> str:

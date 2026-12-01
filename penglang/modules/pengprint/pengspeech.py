@@ -2,7 +2,7 @@ import textwrap as tw
 from ... import penglang as pl
 from typing import Literal
 import unicodedata as ud
-from .. import pengstring as ps
+from ..pengstring import pengstring as ps
 from rich.live import Live
 import asyncio as asy
 from rich.text import Text

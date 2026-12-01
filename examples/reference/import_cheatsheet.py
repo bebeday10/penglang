@@ -14,7 +14,7 @@ import penglang.modules.pengmath.pengmath as pmath
 import penglang.modules.pengpath as ppath
 import penglang.modules.pengprint as pprint
 import penglang_dev.penglang.modules.pengrandom.pengrandom as pr
-import penglang.modules.pengstring as pstr
+import penglang.modules.pengstring.pengstring as pstr
 import penglang.modules.pengthis as pthis
 import penglang.modules.pengvending as pv
 import penglang.modules.pengwindow as pw

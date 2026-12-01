@@ -1,8 +1,10 @@
 import asyncio as asy
-
+from typing import Callable
+from .pengrandom import random_decimal
 from .. import penglang as pl
 from functools import wraps
-
+import inspect
+from pathlib import Path
 def penguin_deprecation(when_start: str, when_removed: str, replacement: str, func_name: str = "this penguin function"):
     """
     for deprecated functions, use when a function is going to get removed
@@ -43,4 +45,25 @@ def keep_doing_it(times: int, log: bool = False):
         return inner
     return decorator
 
+# gulf of mexico lang
+def penguin_tariff(percentage: int = 0, tariff_inside: bool = False, log_tariff: bool = False):
 
+    
+    def decorator(func: Callable):
+        @wraps(func)
+        def inner(*args, **kwargs):
+            print(f"Fighting a tariff... {percentage}% of not receiving anything") if log_tariff else None
+            function_file = Path(func.__code__.co_filename).resolve()
+            caller = inspect.currentframe().f_back
+            if Path(caller.f_code.co_filename).resolve() != function_file or tariff_inside:
+                if random_decimal(0, 100) >= percentage:
+                    print(f"Tariff successfully fought.") if log_tariff else None
+                    return func(*args, **kwargs)
+                else:
+                    print("Tariff failure. Received nothing. Use your own goods instead.") if log_tariff else None
+                    raise PermissionError("Use your own goods.")
+            else:
+                return func(*args, **kwargs)
+
+        return inner
+    return decorator

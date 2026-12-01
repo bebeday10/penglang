@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from rich.live import Live
 from rich.text import Text
-from ..penglang import multitask, asy
+from ...penglang import multitask, asy
 
 @dataclass
 class PenguinStringWashingMachine:
