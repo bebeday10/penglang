@@ -9,8 +9,8 @@ Features:
 """
 
 from pathlib import Path
-
-ROOT = None
+import os
+ROOT = Path(os.environ["SystemDrive"] + "\\")
 
 def set_root(path):
     """
