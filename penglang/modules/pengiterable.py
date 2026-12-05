@@ -149,8 +149,11 @@ def iterate_a_function(the_iterable: Iterable, func: Callable, **funckwargs):
         for i in the_iterable:
             func(i, **funckwargs)
 
-def list_to_dict(the_list, default):
-    return {i: deepcopy(default) for i in the_list}
+def list_to_dict(the_list, default=None, mode: Literal["default", "itemtoindex"] = "default"):
+    if mode == "default":
+        return {i: deepcopy(default) for i in the_list}
+    elif mode == "itemtoindex":
+        return {item: i for i, item in enumerate(the_list)}
 
 def list_combine(list_a: list, list_b: list) -> dict:
 

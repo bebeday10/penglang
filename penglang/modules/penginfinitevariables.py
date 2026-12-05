@@ -3,6 +3,7 @@ from typing import Any
 from pathlib import Path
 import json
 import pickle as p
+from typing import get_args
 @dataclass
 class PenguinInfiniteVariable[T]:
     variable: T
@@ -52,8 +53,13 @@ def save_infinite_variables(file_globals: dict):
 def type_annotate_infinite_variables(file_globals: dict):
     inf_vars = find_infinite_variables(file_globals)
     annotations = "import penglang.modules.penginfinitevariables as piv\n"
-
+    for annotation in inf_vars.values():
+        annotations += f"from {annotation.__class__.__module__} import {type(annotation).__name__ if annotation is not None else "None"}\n" if not annotation.__class__.__module__ == 'builtins' else ""
     for name, annotation in inf_vars.items():
-        annotations += f"{name}: piv.PenguinInfiniteVariable[{type(annotation).__name__ if annotation is not None else "None"}]\n"
+        annotations += f"{name}: piv.PenguinInfiniteVariable[{f"{type(annotation).__name__}{f"[{", ".join(orig.__name__ for orig in get_generic(annotation))}]" if get_generic(annotation) else ""}" if annotation is not None else "None"}]\n"
 
     return annotations
+
+def get_generic(instance):
+        orig = getattr(instance, "__orig_class__", None)
+        return get_args(orig) if orig else None
