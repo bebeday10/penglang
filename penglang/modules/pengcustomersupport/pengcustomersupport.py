@@ -8,14 +8,21 @@ from rich import print
 class PenguinCustomerSupport:
     data: str = pcsd.data
     model: int = 2
+    brain_on_make: bool = True
     def __post_init__(self):
-        self.brain = self.to_customer_support_brain()
+        self.brain = self.to_customer_support_brain() if self.brain_on_make else None
 
-    def to_customer_support_brain(self, lowercase: bool = False):
-        clean_data = "".join(char for char in self.data if char.isalnum() or char.isspace())
+    def to_customer_support_brain(self, lowercase: bool = False, no_clean: bool = False, mode: Literal["words", "letters"] = "words"):
+        if not no_clean:
+            clean_data = "".join(char for char in self.data if char.isalnum() or char.isspace())
+        else:
+            clean_data = self.data
         if lowercase:
             clean_data = clean_data.lower()
-        words = clean_data.split()
+        if mode == "words":
+            words = clean_data.split()
+        elif mode == "letters":
+            words = list(clean_data)
         brain: dict[str, dict[str, int]] = {}
         for i in range(len(words) - self.model):
             current_word = tuple(words[i:i + self.model])
@@ -72,7 +79,7 @@ class PenguinCustomerSupport:
             for k, v in self.brain[current_word].items():
                 print(f"Next word could be {k:-<20} {f"{v} words found in the data ":*<30}{f" ({(v / all_weights) * 100}% of it choosing it)":>50}")
 
-    def talk_to_customer_support(self, words_to_generate = 100, talk_algorithm=pr.random_decisions, direction: Literal["front", "back", "both"] = "front", return_instead: bool = False, prequestion: str = ""):
+    def talk_to_customer_support(self, words_to_generate = 100, talk_algorithm=pr.random_decisions, direction: Literal["front", "back", "both"] = "front", return_instead: bool = False, prequestion: str = "", no_clean: bool = False):
         """
         Talk to customer support
 
@@ -93,7 +100,8 @@ class PenguinCustomerSupport:
                     break
             else:
                 question = prequestion
-            question = "".join(char for char in question if char.isalnum() or char.isspace())
+            if not no_clean:
+                question = "".join(char for char in question if char.isalnum() or char.isspace())
             if not direction == "both":
                 try:
                     if direction == "front":

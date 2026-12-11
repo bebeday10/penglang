@@ -48,7 +48,10 @@ def save_infinite_variables(file_globals: dict):
     inf_vars = find_infinite_variables(file_globals)
     load_infinite_variables(file_globals)
     with open(save_area, "wb") as f:
-        p.dump(inf_vars, f)
+        try:
+            p.dump(inf_vars, f)
+        except TypeError:
+            pass
 
 def type_annotate_infinite_variables(file_globals: dict):
     inf_vars = find_infinite_variables(file_globals)

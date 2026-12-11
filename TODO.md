@@ -198,7 +198,7 @@
 - [ ] v1.10.0 - grids, data
 
 ...
-- [ ] v2.0.0 - karaoke calibration
+- [ ] v2.0.0 - karaoke calibration, reverse text typer
 
 ...
 
