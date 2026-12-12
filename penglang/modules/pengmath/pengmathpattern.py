@@ -12,6 +12,8 @@ class PenguinMathPatternMachine:
     prev_ref: bool = True
     limit: int = 10**100
     ban_exp_self_prev: bool = True
+    prev_prev_ref: bool = True
+    index_ref: bool = True
 
     def __post_init__(self):
         self.ops = self.ops or [
@@ -39,6 +41,10 @@ class PenguinMathPatternMachine:
                 options.append((op, "self")) if self.self_ref else None
                 print(f"made check prev with {op}") if self.log and self.prev_ref else None  
                 options.append((op, "prev")) if self.prev_ref else None
+                print(f"made check prevprev with {op}") if self.log and self.prev_prev_ref else None  
+                options.append((op, "prevprev")) if self.prev_prev_ref else None
+                print(f"made check index with {op}") if self.log and self.index_ref else None  
+                options.append((op, "index")) if self.index_ref else None
 
         expr = [[]]
         
@@ -50,15 +56,8 @@ class PenguinMathPatternMachine:
                     new_expr.append(expression + [option])
             print(f"combination {comb} has been made")if self.log else None
             expr = new_expr
-        actions = []
-        for combination in expr:
-            act_expr = []
-
-            act_expr = self.make_solve(op_and_i=combination)
-            print(f"action for {combination} has been made")if self.log else None
-            actions.append(act_expr)
         winners: list[list[dict[str, str | int | float]]] = []
-        for combination in actions:
+        for combination in expr:
             attempt = self.solve_combination(combination, pattern[0], len(pattern))
             if pattern == attempt:
                 winners.append(combination)
@@ -73,7 +72,7 @@ class PenguinMathPatternMachine:
             print("There were no matching winners.")
         print(f"{len(winners)} winners")
         for i, winner in enumerate(winners, 1):
-            print(f"{i}. {" and then ".join(f"{action["op"]} {action["num"]}" for action in winner)} {f"(This winner's pattern): {self.extend_pattern(pattern, extend_length, [winner])}" if show_extend and pattern else ""}")
+            print(f"{i}. {" and then ".join(f"{action[0]} {action[1]}" for action in winner)} {f"(This winner's pattern): {self.extend_pattern(pattern, extend_length, [winner])}" if show_extend and pattern else ""}")
             
 
     def extend_pattern(self, pattern: list[int | float], length: int, winners: list[list[dict[str, str | int | float]]] | None = None):
@@ -85,20 +84,25 @@ class PenguinMathPatternMachine:
             return []
         return self.solve_combination(winner, pattern[0], length)
 
-    def solve_combination(self, combination: list[dict[str, str | int | float]], first_num: int | float, length: int):
+    def solve_combination(self, combination: list[tuple[str, str | int | float]], first_num: int | float, length: int):
         try:
             answer = [first_num]
-            for _ in range(length - 1):
+            for i in range(length - 1):
                 to_count = answer[-1]
                 prev = to_count
+                prevprev = answer[-2] if len(answer) >= 2 else 0
                 for action in combination:
-                    op = action["op"]
-                    num = action["num"]
+                    op = action[0]
+                    num = action[1]
 
                     if num == "self":
                         num = to_count
                     elif num == "prev":
                         num = prev
+                    elif num == "prevprev":
+                        num = prevprev
+                    elif num == "index":
+                        num = i + 2
                     
                     if op == "add":
                         to_count += num
@@ -137,7 +141,6 @@ class PenguinMathPatternMachine:
             "op": i[0],
             "num": i[1]
         } for i in op_and_i]
-
 
         
         
