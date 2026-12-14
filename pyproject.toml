@@ -19,7 +19,8 @@ dependencies = [
     "typing_extensions",
     "customtkinter",
     "pillow",
-    "psutil"
+    "psutil",
+    "translatepy"
 ]
 license = "MIT"
 keywords = [
