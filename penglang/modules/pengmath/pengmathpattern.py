@@ -14,6 +14,7 @@ class PenguinMathPatternMachine:
     ban_exp_self_prev: bool = True
     prev_prev_ref: bool = True
     index_ref: bool = True
+    first_ref: bool = True
 
     def __post_init__(self):
         self.ops = self.ops or [
@@ -23,7 +24,8 @@ class PenguinMathPatternMachine:
             "div",
             "exp",
             "mod",
-            "flodiv"
+            "flodiv",
+            "concat"
         ]
 
     def solve(self, pattern: list[int | float]):
@@ -35,7 +37,8 @@ class PenguinMathPatternMachine:
             for i in range(-self.maxmin*(10**self.decimal), (self.maxmin*(10**self.decimal))+1):
                 i /= 10**self.decimal
                 print(f"made check {i} with {op}") if self.log else None
-                options.append((op, i))
+                if op != "concat" or i >= 0:
+                    options.append((op, i))
             if not self.ban_exp_self_prev or op != "exp":
                 print(f"made check self with {op}") if self.log and self.self_ref else None  
                 options.append((op, "self")) if self.self_ref else None
@@ -45,6 +48,8 @@ class PenguinMathPatternMachine:
                 options.append((op, "prevprev")) if self.prev_prev_ref else None
                 print(f"made check index with {op}") if self.log and self.index_ref else None  
                 options.append((op, "index")) if self.index_ref else None
+                print(f"made check first with {op}") if self.log and self.first_ref else None  
+                options.append((op, "first")) if self.first_ref else None
 
         expr = [[]]
         
@@ -103,6 +108,8 @@ class PenguinMathPatternMachine:
                         num = prevprev
                     elif num == "index":
                         num = i + 2
+                    elif num == "first":
+                        num = answer[0]
                     
                     if op == "add":
                         to_count += num
@@ -118,6 +125,20 @@ class PenguinMathPatternMachine:
                         to_count %= num
                     elif op == "flodiv":
                         to_count //= num
+                    elif op == "concat":
+                        to_count_str = str(to_count)
+                        num_str = str(num)
+                        to_count_str_list = to_count_str.split(".")
+                        num_str_list = num_str.split(".")
+                        to_count_str_list_num = to_count_str_list[0]
+                        num_str_list_num = num_str_list[0]
+                        combined_str_list_num = to_count_str_list_num + num_str_list_num
+                        to_count_str_list_decimal = to_count_str_list[1] if len(to_count_str_list) >= 2 else "0"
+                        num_str_list_decimal = num_str_list[1] if len(num_str_list) >= 2 else "0"
+                        combined_str_list_decimal = to_count_str_list_decimal + num_str_list_decimal
+                        combined_str_list_combined = f"{combined_str_list_num}.{combined_str_list_decimal}"
+                        to_count = float(combined_str_list_combined)
+
 
                     to_count = min(self.limit, to_count)
 
