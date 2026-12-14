@@ -229,4 +229,4 @@ def penguin_mode(a, b, *args, log: bool = False):
     return total
 
 
-def penguin_floor_multiple(a, b): return b * (a // (b * b))
+def penguin_floor_multiple(a: float | int, b: float | int): return b * (a // (b * b))
