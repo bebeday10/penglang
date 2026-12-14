@@ -227,3 +227,6 @@ def penguin_mode(a, b, *args, log: bool = False):
     if log:
         peng.say(f"Mode: {", ".join(total)}")
     return total
+
+
+def penguin_floor_multiple(a, b): return b * (a // (b * b))
