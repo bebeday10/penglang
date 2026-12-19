@@ -45,13 +45,21 @@ def load_infinite_variables(file_globals: dict):
     
 def save_infinite_variables(file_globals: dict):
     save_area = Path().home() / "penglang_infinite_variables.pkl"
+    backup_area = Path().home() / "penglang_infinite_variables_backup.pkl"
     inf_vars = find_infinite_variables(file_globals)
     load_infinite_variables(file_globals)
     with open(save_area, "wb") as f:
-        try:
-            p.dump(inf_vars, f)
-        except TypeError:
-            pass
+        with open(backup_area, "wb") as b:
+            try:
+                p.dump(inf_vars, f)
+            except TypeError:
+                try:
+                    backup = p.load(b)
+                    p.dump(backup, save_area)
+                except (FileNotFoundError, p.UnpicklingError, EOFError):
+                        return
+            else:
+                p.dump(inf_vars, b)
 
 def type_annotate_infinite_variables(file_globals: dict):
     inf_vars = find_infinite_variables(file_globals)
