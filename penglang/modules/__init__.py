@@ -49,6 +49,18 @@ from . import (
     pengduckviruscheck,
     pengfancywindow,
     pengrectangleshape,
+    pengday,
+    pengaction,
+    pengant,
+    penginfinitevariables,
+    pengndarray,
+    pengtelephone,
+    penghand,
+    pengmouthopening,
+    pengiceofauto,
+    pengintegerscaling,
+    pengjoke,
+    pengsocialladder
 )
 
 

@@ -1,4 +1,41 @@
 # Changelog
+## v1.5.0
+Hello **barreleye**. Today we present **actions**, **ants**, **tariffs**, **farms**, **infinite variables**, **integer scales**, and *more*.
+
+---
+
+**Penguins** do things. **Actions**. Do custom things. Talk your *way*, your **style**.
+
+---
+
+**Ants**. *Penguin* ants. Fight and mitosis. **Spiders**, **Grasshoppers**, **Butterflies**, **Bees**, **Mozzarella Cheese**, and *more* ***enemies*** to **fight**. *Colony*, *places*, and *more*.
+
+---
+
+**Days**. Finding the day since the start of **the computer universe** is **hard**. **PengDay** is here to help, and it can find the current day, or any second since **the computer universe** in *UTC*.
+
+---
+
+**Tariffs**. Some penguins do not want **their** goods exported to *foreign areas*.  
+A new addition to **PengDecorator** helps with that, and if the goodies are used from the *foreign areas*, it will roll a good luck chance on whether the user gets permission errored.  
+
+Penguins can also make the tariff happen even if they are locals.
+
+---
+
+**Farms**, farms... They grow stuff, and penguins will get that stuff.
+
+---
+
+**Infinite variables**, across every Python installation, as long as penguins import **PengLang**.  
+
+It's there forever, and injected into penguins' main file once **PengLang** gets imported.
+
+**Generate type annotations** for your penguin's infinite variables, and place it in a stub file.
+
+---
+
+**Integer scaling**, see if your **Penguin Screen** scales perfectly with a resolution.
 ## v1.4.0
 Hello **salmon**. Today we present **bluescreens**, **customer support**, **rubber duck fish virus checkers**, **badge and image windows**, and *more*.
 
