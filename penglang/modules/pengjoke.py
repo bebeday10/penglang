@@ -91,7 +91,21 @@ class PenguinJokeMachine:
             "typewriter",
             "painter",
             "paper",
-            "drawing"
+            "drawing",
+            "boxer",
+            "graphics card",
+            "processor",
+            "fan",
+            "wire",
+            "mosaic",
+            "video",
+            "photo",
+            "photographer",
+            "fingernail",
+            "PC",
+            "message",
+            "calendar",
+            "paperclip"
         ]
         self.places = [
             "the road",
@@ -124,7 +138,14 @@ class PenguinJokeMachine:
             "the company",
             "the computer",
             "the sea",
-            "the typewriter"
+            "the typewriter",
+            "the arena",
+            "the hand",
+            "the other hand",
+            "the bag",
+            "the PC case",
+            "the phone",
+            "the calendar"
             
         ]
     @multitask

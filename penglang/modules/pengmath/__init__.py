@@ -2,3 +2,4 @@ from .pengmath import penguin_add, penguin_divide, penguin_multiply, penguin_sub
 from .pengmathmachine import PenguinMathMachine
 from .pengtolerance import PenguinTolerance
 from .pengmathpattern import PenguinMathPatternMachine
+from .pengiceofslice import PenguinIceOfSlice, PenguinIceOfSliceNotANumberError

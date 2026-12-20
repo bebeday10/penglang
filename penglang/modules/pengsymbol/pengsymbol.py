@@ -40,4 +40,30 @@ numbers: list[int] = [
     9
 ]
 
+superscript_numbers: list[str] = [
+    "⁰",
+    "¹",
+    "²",
+    "³",
+    "⁴",
+    "⁵",
+    "⁶",
+    "⁷",
+    "⁸",
+    "⁹"
+]
+
+subscript_numbers: list[str] = [
+    "₀",
+    "₁",
+    "₂",
+    "₃",
+    "₄",
+    "₅",
+    "₆",
+    "₇",
+    "₈",
+    "₉"
+]
+
 alphanums: list[int | str] = alphabet + numbers

@@ -22,3 +22,6 @@ class PenguinAsker:
                 pl.say(answer.format(answer=question_answer))
 
         return answers
+
+    def __str__(self):
+        return ", ".join(self.ask_questions())
