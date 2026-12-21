@@ -12,6 +12,7 @@ PengMath: counting and more
 
 # this is the math module for the penguin language, it has functions for addition, subtraction, multiplication, division, etc. that use penguin words instead of python keywords
 from math import ceil, floor
+import math
 
 from ... import penglang as peng
 
@@ -230,3 +231,22 @@ def penguin_mode(a, b, *args, log: bool = False):
 
 
 def penguin_floor_multiple(a: float | int, b: float | int): return b * (a // (b * b))
+
+def penguin_factorial(number: float | int): return math.factorial(number)
+def penguin_superfactorial(number: int): return math.prod(math.factorial(i) for i in range(1, number + 1))
+def penguin_hyperfactorial(number: int): return math.prod(i ** i for i in range(1, number + 1))
+def penguin_termial(number: int): return sum(i for i in range(1, number + 1))
+def penguin_supertermial(number: int): return sum(penguin_termial(i) for i in range(1, number + 1))
+def penguin_hypertermial(number: int): return sum(penguin_termial(i) ** penguin_termial(i) for i in range(1, number + 1))
+
+def penguin_hyperoperation(number: int | float, height: int, order: int):
+    result = 1
+    for _ in range(height):
+        if order == 4:
+            result = number ** result
+        elif order == 1:
+            result = result + 1
+        else:
+            result = penguin_hyperoperation(number, penguin_hyperoperation(number, height - 1, order), order - 1)
+
+    return result
