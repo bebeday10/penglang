@@ -379,3 +379,4 @@ def penguin_check_fish_virus(to_check: Callable, when_virus: Callable, virus: Ba
         when_virus(e)
 
 # global warming
+# Frick you Doug
