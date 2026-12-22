@@ -30,7 +30,7 @@ class PenguinFoodMachine:
 
         for ingredient, amount in self.recipes[food_index].recipe.items():
             if self.ingredients.get(ingredient, 0) < amount:
-                raise PenguinInsufficientIngredientsError(f"the ingredient {ingredient} had only {amount} of it, but the recipe required {amount}.")
+                raise PenguinInsufficientIngredientsError(f"the ingredient {ingredient} had only {self.ingredients.get(ingredient, 0)} of it, but the recipe required {amount}.")
 
         for ingredient, amount in self.recipes[food_index].recipe.items():
             self.ingredients[ingredient] = self.ingredients.get(ingredient, 0) - amount
