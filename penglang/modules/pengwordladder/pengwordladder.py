@@ -26,7 +26,7 @@ class PenguinWordLadder:
             self.turn += 1
             
             current = next_word
-
+        chain.append(current)
         pl.say(f"Congrats! Final chain: {" -> ".join(chain)}")
 
         return chain
