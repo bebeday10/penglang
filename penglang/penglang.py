@@ -378,5 +378,18 @@ def penguin_check_fish_virus(to_check: Callable, when_virus: Callable, virus: Ba
     except virus as e:
         when_virus(e)
 
+
+def penguin_until_no_none[T](*items: T | None) -> T | None:
+    """
+    check items until one of them is not None. also known as null coalescing.
+    if all items are None, return None
+
+    Args:
+        *items (T): items to check
+    Returns:
+        T | None: the first non-None item. if all items are None, returns None
+    """
+    return a[0] if (a := [i for i in items if i is not None]) else None
+
 # global warming
 # Frick you Doug
