@@ -106,6 +106,12 @@ class PenguinWordLadder:
 
         return chain
 
+    def format(self, spec: str):
+        return spec.join(self.bot_play())
+
+    def __format__(self, format_spec):
+        return self.format(format_spec)
+
     def __call__(self, show_valid: bool = False):
         return self.play(show_valid)
 
