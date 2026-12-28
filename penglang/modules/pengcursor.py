@@ -18,6 +18,12 @@ class PenguinCursor:
         self.pins = self.pins or {}
 
     def move(self, direction: Any, movement: int):
+        """
+        Move to a position by direction and movement.
+        Args:
+            direction: The direction to move, which is the keys of the position.
+            movement: The amount of movement. Negative numbers move backward.
+        """
         self.position[direction] = self.position.get(direction, 0) + movement
 
     def pin(self, name: str):
