@@ -10,7 +10,7 @@ class PenguinPortalDictionary[T, U]:
     """
     The penguin portal dictionary. Use @ as first item in source dictionary tuple values, starting from the top of the source dictionary.
     """
-    source_dictionary: dict[T, U | tuple[T, ...]]
+    source_dictionary: dict[T | str, U | tuple[T, ...]]
     location: list[T] | None = None
     
     def __post_init__(self):
