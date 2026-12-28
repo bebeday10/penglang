@@ -67,3 +67,30 @@ def penguin_tariff(percentage: int = 0, tariff_inside: bool = False, log_tariff:
 
         return inner
     return decorator
+
+def penguin_attribute_prohibit(prohibited_attributes: list[str], prohibit_inside: bool = False):
+    """
+    Prohibits external access to attributes. Only use on ``__getattribute__`` in a class.  
+    Private (leading double underscores with at max 1 trailing underscore) get mangled first.  
+    Only works if the caller and the file of the class are in **different** files.
+    Args:
+        prohibited_attributes: The attributes to prohibit. Accessing these will result in a PermissionError.
+        prohibit_inside: Whether internal access also get prohibited. Defaults to False.
+
+    Returns:
+        Callable: Decorated ``__getattribute__``.
+    """
+    def decorator(func: Callable):
+        @wraps(func)
+        def inner(self, name):
+            if name in prohibited_attributes:
+                function_file = Path(func.__code__.co_filename).resolve()
+                caller = inspect.currentframe().f_back
+                if Path(caller.f_code.co_filename).resolve() != function_file or prohibit_inside:
+                    raise PermissionError(f"Underlying {name!r} not allowed to touch.")
+
+            return func(self, name)
+
+
+        return inner
+    return decorator
