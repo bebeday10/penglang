@@ -66,6 +66,7 @@ penglang/modules/penglearningplace.py
 penglang/modules/pengmenu.py
 penglang/modules/pengmouthopening.py
 penglang/modules/pengmustfollow.py
+penglang/modules/pengnda.py
 penglang/modules/pengnoend.py
 penglang/modules/pengpath.py
 penglang/modules/pengrectangleshape.py

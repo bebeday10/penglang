@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "penglang"
-version = "1.4.0"
+version = "1.5.0"
 description = "a nonserious language module for penguins"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -49,7 +49,17 @@ keywords = [
     "image-capable",
     "ascii",
     "gui",
-    "simple-gui"
+    "simple-gui",
+    "mozzarella",
+    "nda",
+    "string-washing-machine",
+    "word-ladder",
+    "social-ladder",
+    "autocomplete",
+    "aggressive-autocomplete",
+    "null-coalescing",
+    "telephone",
+    "ndarray"
     ]
 
 [project.urls]
