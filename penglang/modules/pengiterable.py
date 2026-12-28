@@ -170,6 +170,7 @@ def index_dictionary(dictionary: dict, index: int, returns: Literal["key", "valu
     Args:
         dictionary (dict): the dictionary 
         index (int): the index to index
+        returns (Literal["key", "value"]): whether to return the key or the value.
     """
     
     key_list = list(dictionary.keys())
