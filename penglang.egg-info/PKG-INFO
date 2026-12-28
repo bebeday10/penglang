@@ -19,6 +19,7 @@ Requires-Dist: typing_extensions
 Requires-Dist: customtkinter
 Requires-Dist: pillow
 Requires-Dist: psutil
+Requires-Dist: translatepy
 Provides-Extra: nothing
 Dynamic: license-file
 
