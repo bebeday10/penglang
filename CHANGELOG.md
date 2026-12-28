@@ -1,6 +1,6 @@
 # Changelog
 ## v1.5.0
-Hello **barreleye**. Today we present **actions**, **ants**, **tariffs**, **farms**, **infinite variables**, **integer scales**, and *more*.
+Hello **barreleye**. This is a rather large update. Today we present **actions**, **ants**, **tariffs**, **farms**, **infinite variables**, **integer scales**, and *more*.
 
 ---
 
@@ -35,7 +35,126 @@ It's there forever, and injected into penguins' main file once **PengLang** gets
 
 ---
 
-**Integer scaling**, see if your **Penguin Screen** scales perfectly with a resolution.
+**Integer scaling**, see if your **Penguin Ice Screen** scales perfectly with a resolution.
+
+---
+
+**PenguinCourtIterableLadderCurrentButtonNoteOfWeatherCustomerTimeNetMachineCustomerBluescreenAntDishTriangleScalingWindowPastMovementCursorJokeFishDuckSupportAntNDToneIceOfVendingVendingCurrentBagImagePatternWordPenguinToneMetroCheckerDuckMozzarellaImageCrowdCustomerMachineMathMozzarellaIterable** is one of the finest penguin courts that *united* with mozzarella cheese. Press **current buttons**, check on **penguin ant metro tones**, and *more*.
+
+---
+
+**Penguin documentation** has increased for a few ***penguin*** modules.
+
+---
+
+Choose to not clean **your brain** in **PenguinCustomerSupport**, keeping all *penguin punctuation* in the source.
+
+---
+
+*Some* penguins want to forbid the external for accessing their items. **However**, they too also want to access their items. With attribute prohibition, they can now be prohibited to the outside *world* as part of *PengDecorator*.
+
+---
+
+**Penguins *lack features***. So, *they invented a machine that invents features* so they can invent those.
+
+---
+
+The *penguins* have now patched up the food machine so it finds foods by *name*.
+
+---
+
+**Penguins** *hated* being *hands-free*. So they invented *The Hand*™ to **make code** for them. Penguins call this '*hand-full*'.
+
+---
+
+**The penguins** had also created a device that aggressively autocompletes text. It will not stop.
+
+---
+
+**Penguins** can now set the mode to item to index instead of just a single default when *converting from a list to a dictionary*.
+
+---
+
+**Penguins** live a very dull life with no jokes. That's why, they made a penguin joke machine that tells joke with a *punchline wait time*.
+
+---
+
+**Penguin Ice Of Slice** displays slices in **neat**, *Unicode* ways to *ease users into seeing them*.
+
+---
+
+**Penguins** can now make *incorrect math questions* from their **answers**. This is known as "*gaslamping*".
+
+---
+
+**Penguins** can now find out about **math patterns**, such as *the Fibonacci sequence*, and extend them.  
+It could even happen to ***any*** set of numbers!
+
+---
+
+Penguins have discovered counting in unary, showcased in a bunch of penguins: `🐧🐧🐧🐧🐧` *(5 in base 10)*.
+
+---
+
+*Penguin nickels* have been fixed from being a *type* of 5 into simply becoming *just* 5.
+
+---
+
+**Penguins** can now count mouth openings in *phrases*.
+
+---
+
+**Penguins** now have an NDA. **Unfortunately**, due to *legal issues*, this subject cannot be talked about **further**.
+
+---
+
+**Penguins** also now have an NDArray. **Unfortunately**, this too cannot be talked about due to the same reason.
+
+---
+
+**Penguins** now have Rrays, which are arrays, but forbid A, 1, 9, and during indexing, 0 and 8 too.
+
+---
+
+**Penguins**' root path now defaults to the system drive. Penguins call this 'systematic'.
+
+---
+
+**Penguins** can now get ice slices. This is *useful* to **slice ice**.
+
+---
+
+**PenguinIceOfRandom** can now become a string. However, it **cannot** be used on a guitar.
+
+---
+
+**PenguinSocialLadder** is a hierarchy designed to check many *things* such as the **leader** of the penguin group and the ***periodic table***.
+
+---
+
+Penguins now have a **string washing machine** designed to wash and soap strings for mental hygiene.
+
+---
+
+**Penguins** now have access to superscript and subscript numbers. Penguins call this 'hard to see'.
+
+---
+
+**Penguins** now have the telephone, and across many multilingual penguins and translation *hiccups*, they eventually bring it back in a **broken way** without the same meaning.
+
+---
+
+**Penguins** can now play the word ladder in *peace and happiness*, or play against an **extremely greedy robot**.  
+They can also be **formatted as separators**. Penguins call this "challenging".
+
+---
+
+**Penguins** can now put an iterable and get the first result that *isn't none*, unless they are **all** none, which results in **none**.
+
+---
+
+And *that*... is it. See you, and goodbye!
+
 ## v1.4.0
 Hello **salmon**. Today we present **bluescreens**, **customer support**, **rubber duck fish virus checkers**, **badge and image windows**, and *more*.
 
