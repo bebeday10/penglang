@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import Callable
+from typing import Callable, Literal
 
 from .pengerror import make_error
 from copy import copy
@@ -10,7 +10,7 @@ class PenguinPortalDictionary[T, U]:
     """
     The penguin portal dictionary. Use @ as first item in source dictionary tuple values, starting from the top of the source dictionary.
     """
-    source_dictionary: dict[T, U | tuple[T | str, ...]]
+    source_dictionary: dict[T, U | tuple[T | Literal["@"], ...]]
     location: list[T] | None = None
     
     def __post_init__(self):
