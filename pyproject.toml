@@ -7,7 +7,7 @@ name = "penglang"
 version = "1.5.0"
 description = "a nonserious language module for penguins"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.14"
 authors = [
     {name = "bebeday10"}
 ]
