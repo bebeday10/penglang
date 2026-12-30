@@ -1,1 +1,4 @@
 from .pengspidereyepair import PenguinSpiderEyePair
+from .pengspidereye import PenguinSpiderEye
+from .pengspidereyebrow import PenguinSpiderEyebrow
+from .pengspiderpupil import PenguinSpiderPupil

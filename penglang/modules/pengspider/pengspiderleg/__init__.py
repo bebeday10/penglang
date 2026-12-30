@@ -1,1 +1,4 @@
 from .pengspiderleggroup import PenguinSpiderLegGroup
+from .pengspiderjoint import PenguinSpiderJoint
+from .pengspiderlegpart import PenguinSpiderLegPart
+from .pengspiderleg import PenguinSpiderLeg
