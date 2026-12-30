@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import Callable, Literal
+from typing import Callable, Literal, Iterable
 
 from .pengerror import make_error
 from copy import copy
@@ -76,6 +76,31 @@ class PenguinPortalDictionary[T, U]:
             actual = actual[key]
 
         actual[self.resolve()[-1]] = func(actual[self.resolve()[-1]])
+        
+    def plain(self, item: dict | None = None):
+        item = copy(item or self.source_dictionary)
+        for k, v in item.items():
+           if isinstance(v, dict):
+               item[k] = self.plain(v)
+           elif self.is_portal(v):
+               resolved = self.resolve(list(v[1:]))
+               actual = copy(self.source_dictionary)
+               for key in resolved:
+                   actual = actual[key]
+               item[k] = self.plain(actual)        
+        return item
+        
+        
+    def __str__(self) -> str:
+        return str(self.plain())
+    
+    def __format__(self, format_spec: str, /) -> str:
+        if format_spec == "raw":
+            return str(self.source_dictionary)
+        elif format_spec == "plain":
+            return str(self.plain())
+        else:
+            raise ValueError(f"spec {format_spec!r} invalid")
 
     def __getitem__(self, item: T):
         return PenguinPortalDictionary(self.source_dictionary, [*self.location, item])
