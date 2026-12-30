@@ -1,12 +1,12 @@
 from dataclasses import dataclass
-from typing import Callable, Literal, Iterable
+from typing import Callable, Literal, Iterable, Hashable
 
 from .pengerror import make_error
 from copy import copy
 from .pengiterable import invert_the_dict
 PenguinNonexistentError = make_error("PenguinNonexistentError")
 @dataclass
-class PenguinPortalDictionary[T, U]:
+class PenguinPortalDictionary[T: Hashable, U]:
     """
     The penguin portal dictionary. Use @ as first item in source dictionary tuple values, starting from the top of the source dictionary.
     """
