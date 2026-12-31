@@ -1,3 +1,8 @@
+"""
+PengAntMachine
+
+has PengAntMachine
+"""
 from dataclasses import dataclass
 from .. import pengfancywindow as pfw
 from rich import print
@@ -10,6 +15,23 @@ from .pengenemynames import enemy_names
 
 @dataclass
 class PenguinAntMachine:
+    """
+    Penguin ant machine; colony. This is the main class of PengAnt.
+    
+    Args:
+        app_icon (str): Path to app icon as str (png)
+        ants (list[PenguinAnt]): List of penguin ants. Increases when one mitosis's. Optional.
+        locations (list[PenguinAntPlace]): List of locations. Ants may go to these locations. Optional.
+        running (bool): Whether the simulation is running. Optional.
+        current_turn (int): Current turn number. Increases per turn. Optional (0).
+        current_ant (int): Current ant ID number. Increases per ant (after ant is created). Optional (1).
+        turn_cooldown (int): Turn cooldown in milliseconds. Optional (1000).
+        enemies (list[PenguinAntEnemy]): The ant enemies the ants need to fight.
+        enemy_chance (int | float): The chances of an enemy spawning in percentage per turn.
+        enemy_base_offense (int | float): The base offense of an enemy.
+        enemy_base_defense (int | float): The base defense of an enemy.
+        enemy_base_hp (int | float): The base HP of an enemy.
+    """
     app_icon: str
     ants: list[PenguinAnt] | None = None
     locations: list[PenguinAntPlace] | None = None
@@ -47,21 +69,44 @@ class PenguinAntMachine:
 
         
     def start(self):
+        """
+        Start the simulation.
+        Returns:
+            None: nothing
+        """
         self.running = True
         
         self.turn()
         self.manager.run()
         
     def add_text(self, text: str = ""):
+        """
+        Adds text to the textbox
+        Args:
+            text (str): The text to be added
+
+        Returns:
+            None: inplace
+        """
         self.main_window.widgets["log"].configure(state="normal")
         self.main_window.widgets["log"].insert("end", f"\n{text}")
         self.main_window.widgets["log"].configure(state="disabled")
 
     def stop(self):
+        """
+        Stop the simulation.
+        Returns:
+            None: in-place
+        """
         self.running = False
         self.manager.destroy()
 
     def turn(self):
+        """
+        Advance a turn
+        Returns:
+            None: in-place
+        """
         self.current_turn += 1
 
         events = [entity.turn() for entity in (self.ants + self.enemies).copy()]
@@ -77,9 +122,22 @@ class PenguinAntMachine:
         if self.running:
             self.main_window.after(self.turn_cooldown, self.turn)
 
-    def filter_events(self, events):
+    def filter_events(self, events: list[str]) -> list[str]:
+        """
+        Filters the events by checking truthiness.
+        Args:
+            events: source events.
+
+        Returns:
+            list[str]: all events that get evaluated as True.
+        """
         return [event for event in events if event]
 
     def update(self):
+        """
+        Update the on-screen text.
+        Returns:
+            None: in-place
+        """
         self.main_window.configure_widget("pop", text=f"population: {len(self.ants)}")
         self.main_window.configure_widget("enemy count", text=f"enemy count: {len(self.enemies)}")
