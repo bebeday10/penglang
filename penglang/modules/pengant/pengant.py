@@ -1,6 +1,10 @@
+"""PengAnt
+
+Has ants. Many ants.
+"""
 from dataclasses import dataclass
 from .. import pengrandom as pr
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, LiteralString, Literal
 
 if TYPE_CHECKING:
     from .pengantmachine import PenguinAntMachine
@@ -8,6 +12,17 @@ if TYPE_CHECKING:
 
 @dataclass
 class PenguinAnt:
+    """
+    A penguin ant. Extremely noble.
+    
+    Args:
+        colony: The ant machine the ant is on is the colony.
+        name: The name of the ant. Will be shown in the textbox of PenguinAntMachine.
+        location: The location of the ant.
+        offense: How great the ant can fight.
+        defense: How great the ant can defend themselves to the offense of the enemy.
+        hp: Health points; the health of the ant. Dies when it reaches 0.
+    """
     colony: "PenguinAntMachine"
     name: str = "Ant"
     location: "PenguinAntPlace | None" = None
@@ -26,7 +41,12 @@ class PenguinAnt:
         }
         self.location = self.colony.locations[0]
         self.base_hp = self.hp
-    def turn(self):
+    def turn(self) -> str | Literal[""]:
+        """
+        Starts a turn of the ant.
+        Returns:
+            str | Literal[""]: Description of what the ant did. Returns "" when it did nothing.
+        """
         do = self.choose_what_to_do()
         
         if do == "head to location":
@@ -62,8 +82,18 @@ class PenguinAnt:
         
         return ""
 
-    def choose_what_to_do(self):
+    def choose_what_to_do(self) -> LiteralString:
+        """
+        Chooses what to do in its doings.
+        Returns:
+            LiteralString: string in doings
+        """
         return "".join(pr.random_decisions(**self.doings))
 
     def find_enemies_here(self):
+        """
+        Checks for enemies at this location in this colony.
+        Returns:
+            list[PenguinAntEnemy | Any]: The list of enemies.
+        """
         return [enemy for enemy in self.colony.enemies if enemy.location.name == self.location.name]
