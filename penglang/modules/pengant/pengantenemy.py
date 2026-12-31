@@ -1,3 +1,6 @@
+"""PengAntEnemy
+Has PenguinAntEnemy.
+"""
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 from .. import pengrandom as pr
@@ -9,6 +12,9 @@ if TYPE_CHECKING:
 
 @dataclass
 class PenguinAntEnemy:
+    """
+    Penguin ant enemy. Mainly exists to fight the ant.
+    """
     colony: "PenguinAntMachine"
     name: str = "Enemy"
     offense: int = 1
@@ -27,6 +33,11 @@ class PenguinAntEnemy:
         self.base_hp = self.hp
 
     def turn(self):
+        """
+        Does a turn.
+        Returns:
+            str: What it does; nothing = ``""``
+        """
         do = self.choose_what_to_do()
 
         if do == "confusion":
@@ -63,7 +74,13 @@ class PenguinAntEnemy:
         return ""
 
     def choose_what_to_do(self):
+        """
+        Choose what to do in the doings.
+        """
         return "".join(pr.random_decisions(**self.doings))
 
     def find_ants_here(self):
+        """
+        Find ants at this location in this colony.
+        """
         return [ant for ant in self.colony.ants if ant.location.name == self.location.name]

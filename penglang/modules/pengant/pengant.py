@@ -45,7 +45,7 @@ class PenguinAnt:
         """
         Starts a turn of the ant.
         Returns:
-            str | Literal[""]: Description of what the ant did. Returns "" when it did nothing.
+            str | Literal[""]: Description of what the ant did. Returns ``""`` when it did nothing.
         """
         do = self.choose_what_to_do()
         
