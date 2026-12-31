@@ -45,7 +45,7 @@ Once **PengLang** closes, all variables automatically get saved into the *aforem
 
 ## The scope[^2]
 
-All Python versions, that can install PengLang (3.12+) can use this file **once** PengLang is *imported*.
+All Python versions, that can install PengLang (3.14+) can use this file **once** PengLang is *imported*.
 
 ??? question "Answer my question. How forever? Should I be worried that my great-grandson sees my variables?"
     We are almost done. Your question will get answered later.
