@@ -1,4 +1,48 @@
 # Changelog
+## v1.6.0
+Hello **flying gurnards**. This is a normal feature update. Today we present **bakeries**, **blizzards**, **flat item ice**, **poor hearing**, **portal dictionaries**, and **spiders**.
+
+---
+
+**Penguins** are very hungry. For some *pastries*! In the *Penguin Bakery*, **penguins** can invite and serve customers with **penguin dishes**.
+
+---
+
+**It's cold outside**. There's a **blizzard**. Penguins watch it make *little* `*`s and form an *unexpected* drawing. Control the **variety**, the **speed**, and the ***width***!
+
+---
+
+**Penguins** put items on these *flat item ice*. They let penguins **organize** their items on it with *groups*.
+
+---
+
+**Poor hearing**, because *rich hearing* was **too expensive**. Hearing accuracy **may vary**.
+
+---
+
+Penguins save space using **portal dictionaries**. Using the `@`-tuple syntax, dictionaries can go through **portals** into another part of the dictionary, and go on **forever**.
+
+---
+
+**Spiders**. Spiders are here due to being animals, like **penguins**.
+
+Featuring:
+- 1 **spider**
+- 1 **head**
+- 1 **mouth**
+- 2 **leg groups**
+- 2 **fangs**
+- 4 **eye pairs**
+- 8 **legs**
+- 8 **joints**
+- 8 **eyes**
+- 8 **eyebrows**
+- 8 **pupils**
+- 16 **leg parts**
+
+---
+
+Happy New Year's Eve, and goodbye!
 ## v1.5.0
 Hello **barreleye**. This is a rather large update. Today we present **actions**, **ants**, **tariffs**, **farms**, **infinite variables**, **integer scales**, and *more*.
 
