@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "penglang"
-version = "1.5.0"
+version = "1.6.0"
 description = "a nonserious language module for penguins"
 readme = "README.md"
 requires-python = ">=3.14"
@@ -59,7 +59,24 @@ keywords = [
     "aggressive-autocomplete",
     "null-coalescing",
     "telephone",
-    "ndarray"
+    "ndarray",
+    "poor-hearing",
+    "hearing-lost",
+    "hearing-loss",
+    "portal",
+    "portal-dictionary",
+    "dictionary",
+    "python-needed",
+    "do-not-dispute-whether-python-is-needed",
+    "blizzard",
+    "cold",
+    "flying-gurnard",
+    "spider",
+    "arachnid",
+    "warning-for-arachnophobia",
+    "do-not-use-with-arachnophobia",
+    "bakery",
+    "baguette"
     ]
 
 [project.urls]
