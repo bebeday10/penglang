@@ -1,3 +1,8 @@
+"""
+PengAction
+
+Includes PenguinAction, a base template.
+"""
 from dataclasses import dataclass
 
 
@@ -7,6 +12,9 @@ class PenguinAction:
     An action, use @, or call it, or ``.exec()``.
     """
     def exec(self):
+        """
+        The action executes this using @ or calling it.
+        """
         ...
     def __matmul__(self, other):
         return self.exec(other)
