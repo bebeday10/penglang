@@ -1,3 +1,7 @@
+"""PengEnemyNames
+
+Includes ``enemy_names``, the names for the enemies.
+"""
 enemy_names = [
     "Spider",
     "Grasshopper",
@@ -11,3 +15,6 @@ enemy_names = [
     "Scorpion",
     "Crab"
 ]
+"""
+For the name of the enemies.
+"""
