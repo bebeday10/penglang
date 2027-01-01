@@ -250,3 +250,17 @@ def penguin_hyperoperation(number: int | float, height: int, order: int):
             result = penguin_hyperoperation(number, penguin_hyperoperation(number, height - 1, order), order - 1)
 
     return result
+
+
+def penguin_get_digits(number: int) -> list[int]:
+    return list(map(int, str(number)))
+
+def penguin_largest_power(number: int | float, power_of: int = 2):
+    current = 1
+    current_power = 0
+    while number >= current:
+        current = current * power_of if current != 1 else power_of
+        current_power += 1
+        
+    return current, current_power
+
