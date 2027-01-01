@@ -1,4 +1,8 @@
+"""
+PengBulletin - News the world desires.
 
+Has PenguinBulletinBoard.
+"""
 
 
 
@@ -13,12 +17,20 @@ from . import pengbulletinmessage as pbm
 
 
 class PenguinBulletinBoard:
-    
+    """
+    The penguin bulletin board. News the world desires.
+    """
     def __init__(
             self,
-            speed: list[float] = [1, 5]
+            speed: list[float | int] = [1, 5]
             
     ) -> None:
+        """
+        Make a bulletin board. Stored in ``.config``.
+        Args:
+            speed (list[float | int]): Dual-element list. Speed of how fast the news comes.
+                The first element is the min, and the second is the max. In seconds.
+        """
         self.config = {
             "bulletin": {
                 
@@ -34,6 +46,11 @@ class PenguinBulletinBoard:
 
     @multitask
     async def start(self):
+        """
+        Starts the bulletin board and let news come flying out. KeyboardInterrupt to stop.
+        Returns:
+            None: in-place
+        """
         self.run = True
         bulletin = self.config.get("bulletin", {})
         objects = bulletin.get("objects", [])
@@ -53,9 +70,19 @@ class PenguinBulletinBoard:
             
 
     def stop(self):
+        """
+        Stop the bulletin board.
+        Returns:
+            None: in-place
+        """
         self.run = False
 
     def get_news(self):
+        """
+        Get a singular generated news string.
+        Returns:
+            str: said news string
+        """
         bulletin = self.config.get("bulletin", {})
         objects = bulletin.get("objects", [])
         places = bulletin.get("places", [])
@@ -66,12 +93,23 @@ class PenguinBulletinBoard:
         return f"[{"".join(i for i in pd.random_decisions(**news))}] {pd.random_decision(*objects)} are currently {pd.random_decision(*actions)} {pd.random_decision(*places)}, and others are {pd.random_decision(*aftermath)}."
     
     def watch_function(self, func: Callable):
+        """
+        Decorator that watches a function and prints it out as news. Will also get added to the objects
+        the bulletin can use normally.
+        
+        Args:
+            func: function to be watched.
+
+        Returns:
+            Callable: decorated function.
+        """
         def inner(*args, **kwargs):
             pl.say(f"[News] {func.__name__} is currently running, and others are waiting for it to run.")
-            func(*args, **kwargs)
+            result = func(*args, **kwargs)
             pl.say(f"[News] {func.__name__} is currently finished running, and others are breathing.")
             if func.__name__ not in self.config.get("bulletin", {}).get("objects"):
                 self.config["bulletin"]["objects"].append(func.__name__)
+            return result
 
         return inner
 

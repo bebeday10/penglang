@@ -1,3 +1,8 @@
+"""
+PengBulletinMessage
+
+Stores the original data for random news line, in Penguin Bulletin and the Board.
+"""
 from ..pengrandom import pengrandom as pr
 
 
@@ -102,8 +107,11 @@ objects: list[str] = [
     "Stories",
     "Climbing penguins"
 ]
+"""
+The objects. Nouns.
+"""
 
-news = {
+news: dict[str, float | int] = {
     "News": 100,
     "BREAKING NEWS": 2,
     "Peaceful News": 2,
@@ -126,6 +134,9 @@ news = {
     "Bulletin News": 0.8,
     "Bird News": 0.7,
 }
+"""
+Dictionary string to number. The number is the chance for that news to happen.
+"""
 
 places = [
     "at the restaurant",
@@ -189,6 +200,9 @@ places = [
     "at the news station"
 
 ]
+"""
+Places. Objects do actions here.
+"""
 
 actions: list[str] = [
     "flying everywhere!",
@@ -317,6 +331,9 @@ actions: list[str] = [
     f"stealing {pr.random_decision(*objects)}'s {pr.random_decision(*objects)}",
     f"pushed off by {pr.random_decision(*objects)}"
 ]
+"""
+These are what the objects do at the places.
+"""
 
 aftermath: list[str] = [
     "thinking more",
@@ -415,3 +432,6 @@ aftermath: list[str] = [
     "leaving it off like nothing happened",
     "saying sorry for them"
 ]
+"""
+What others would be doing after the fact of the main headline.
+"""
