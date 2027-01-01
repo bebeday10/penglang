@@ -1,8 +1,25 @@
+"""
+PengCardAdvanced
+
+Has PenguinAdvancedCard for advanced users.
+"""
+from typing import Literal
+
 from rich.markdown import Markdown as md
 from ... import penglang as pl
 
 class PenguinAdvancedCard:
+    """
+    When the penguin card was too basic so you needed an advanced version.
+    """
     def __init__(self, body: str, title: str, color: str) -> None:
+        """
+        Makes an advanced card.
+        Args:
+            body (str): The body of said advanced card. Markdown supported.
+            title (str): The title of said advanced card. Penguins see this first at the top.
+            color (str): The color of said advanced card. ``rich`` color or ``#RRGGBB``.
+        """
         lines: list[str] = body.splitlines()
         self.config = {
             "advanced card": {
@@ -17,16 +34,19 @@ class PenguinAdvancedCard:
         self.title: str = title
         self.color: str = color
         self.cursor: int = 0
-        self.pins: dict = {}
         """
         the cursor. line 1 is 0. please read the wiki page Penguin's Friends on the GitHub repo for more info
         https://github.com/bebeday10/penglang/wiki/Penguin%27s%20Friends
+        
+        where ever you write this cursor will write on that line.
         """
+        self.pins: dict = {}
+
 
 
     def show_card(self):
         """
-        show the card.
+        shows the card in Markdown in a box.
         """
         self._update_vars()
         body = "\n".join(f"{i}  " for i in self.body)
@@ -39,45 +59,89 @@ class PenguinAdvancedCard:
 
     def change_cursor_line(self, line: int):
         """
-        changes the cursor line.
+        changes the cursor line in the lines.
 
         Args:
             line (int): the line to let the cursor go
+            
+        Returns:
+            None: inplace
         """
         self.config["advanced card"]["cursor"] = line
         self._update_vars()
 
     def get_cursor(self):
+        """
+        Get the line number the cursor is currently at.
+        Returns:
+            int: line number.
+        """
         self._update_vars()
         return self.cursor
 
     def get_body(self):
+        """
+        Get the actual body.
+        Returns:
+            list[str]: list of individual lines of the body.
+        """
         self._update_vars()
         return self.body
 
     def insert_line(self, where: int = -1, line: str = "penguin"):
         """
-        insert the line.
+        insert a new line in the body.
 
         Args:
-            where (int): the place to insert the line. Based on line numbers
-            line (str): the line to insert
+            where (int): the place to insert the line. Based on line numbers. ``-1`` = last line
+            line (str): the new line to insert
+            
+        Returns:
+            None: in-place
         """
         self._update_vars()
         self.config["advanced card"]["body"].insert(where, line) if where != -1 else self.config["advanced card"]["body"].append(line)
 
     def upper(self):
+        """
+        Turn the entire card body and title into ALL CAPS.
+        
+        Returns:
+            None: inplace
+        """
         self._update_vars()
         self.config["advanced card"]["body"] = [line.upper() for line in self.body]
         self.config["advanced card"]["title"] = self.title.upper()
 
     def unpenguin(self):
+        """
+        Attempt to unpenguinize the card.
+        Returns:
+            None: in-place
+        """
         self.config["advanced card"]["body"] = ["Unfortunately cards do not have memory and cannot help"]
 
     def add_pin(self, pin_name, pin_line):
+        """
+        Add a pin to the card where the cursor can go to.
+        Args:
+            pin_name: Name of the pin to address it.
+            pin_line: The location of the pin.
+
+        Returns:
+            None: inplace.
+        """
         self.config["advanced card"]["pins"][pin_name] = pin_line
 
     def get_pin(self, pin_name):
+        """
+        Get a pin by referring to its name.
+        Args:
+            pin_name: Name of the pin to be addressed.
+
+        Returns:
+            int: Line number.
+        """
         self._update_vars()
         return self.pins.get(pin_name, 0)
 
@@ -87,18 +151,18 @@ class PenguinAdvancedCard:
 
         Args:
             where (int): the place to insert the bullet point. Based on line numbers
-            line (str): the point to insert
-            deep (int): how deep the point is
+            line (str): the point body to insert
+            deep (int): how deep the point is. useful for nested bullets.
         """
         self._update_vars()
         self.config["advanced card"]["body"].insert(where, f"{"    "*deep}- {line}")
 
-    def reverse(self, type: str = "line", in_place = True):
+    def reverse(self, type: Literal["line", "word", "letter"] = "line", in_place = True):
         """
         reverse everything
 
         Args:
-            type (str, optional): the type, "line", "word", "letter". Defaults to "line".
+            type (Literal["line", "word", "letter"], optional): the type, "line", "word", "letter". Defaults to "line".
             in_place (bool, optional): whether to edit it directly. Defaults to True.
 
         Returns:
@@ -120,6 +184,11 @@ class PenguinAdvancedCard:
         return self.body[::-1] if type == "line" else rev_word if type == "word" else rev_letter if type == "letter" else None
 
     def penguin(self):
+        """
+        penguinize the body and the title.
+        Returns:
+            None: inplace
+        """
         self._update_vars()
         self.config["advanced card"]["body"] = ["".join("🐧" for _ in lines) for lines in self.body]
         self.config["advanced card"]["title"] = " ".join("🐧" for _ in self.title)

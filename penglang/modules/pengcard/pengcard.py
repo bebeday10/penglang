@@ -1,5 +1,9 @@
+"""PengCard
+
+Includes PenguinCard.
+"""
 import json
-from typing import Any
+from typing import Any, Literal
 
 from ..pengprint import better_say
 
@@ -7,6 +11,11 @@ from ... import penglang as pl, say_in_a_box
 from rich.markdown import Markdown as md
 
 class PenguinCard:
+    """
+    PenguinCard.
+    
+    Show penguins fancy Markdown in a box.
+    """
     def __init__(self,
                 body: str,
                 type: str,
@@ -14,6 +23,15 @@ class PenguinCard:
                 color: str = "bright_blue",
                 show_type: bool = True,
                     ) -> None:
+        """
+        Make a penguin card.
+        Args:
+            body (str): The body of the card. (Markdown)
+            type (str): The type of the card.
+            title (str): The title of the card.
+            color (str): Color of the card. Supports ``rich`` colors or ``#RRGGBB``.
+            show_type (bool): Whether to show the type of the card when shown.
+        """
         self.config: dict[str, dict[str, md]] = {
             "card": {
                 "body": body,
@@ -25,6 +43,14 @@ class PenguinCard:
         }
 
     def show_card(self, log: bool = True) -> md:
+        """
+        Show the card. Also returns the body.
+        Args:
+            log: Whether to show the card.
+
+        Returns:
+            str: The body of the card.
+        """
         card = self.config.get("card")
 
         say_in_a_box(
@@ -33,10 +59,24 @@ class PenguinCard:
         return card.get("body")
     
     def change_config(self, config_what: str, config_to: Any):
+        """
+        Change configuration.
+        Args:
+            config_what (str): Name of the configuration.
+            config_to (Any): Configure the configuration to this.
+
+        Returns:
+            None: in-place
+        """
         card = self.config.get("card")
         card[config_what] = config_to
 
     def upper(self) -> PenguinCard:
+        """
+        Make the whole card body uppercase.
+        Returns:
+            PenguinCard: in-place, but also returns self.
+        """
         body = self.config.get("card", {}).get("body", "")
 
         self.config["card"]["body"] = body.upper()
@@ -44,18 +84,37 @@ class PenguinCard:
         return self
 
     def reverse(self) -> PenguinCard:
+        """
+        Reverse the entire card body by letter. Doesn't account for Markdown.
+        Returns:
+            PenguinCard: in-place, but also returns self.
+        """
         body = self.config.get("card", {}).get("body", "")
         self.config["card"]["body"] = body[::-1]
 
         return self
     
     def penguin(self) -> PenguinCard:
+        """
+        Turns every letter into ``penguin`` separated by a comma.
+        Returns:
+            PenguinCard: in-place, but also returns self.
+        """
         body = self.config.get("card", {}).get("body", "")
         self.config["card"]["body"] = ", ".join("penguin" for _ in enumerate(body))
 
         return self
     
-    def export(self, filename, export_as="md"):
+    def export(self, filename: str, export_as: Literal["md", "json"] = "md"):
+        """
+        Export card body to file with Markdown or dump config to JSON.
+        Args:
+            filename (str): Filename to export to.
+            export_as (Literal["md", "json"]): Export as Markdown or JSON.
+
+        Returns:
+            None: in-place
+        """
         if export_as == "md":
             with open(filename, "w", encoding="utf-8") as f:
                 f.write(self.config.get("card", {}).get("body"))
