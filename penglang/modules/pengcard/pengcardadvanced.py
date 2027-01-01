@@ -3,7 +3,7 @@ PengCardAdvanced
 
 Has PenguinAdvancedCard for advanced users.
 """
-from typing import Literal
+from typing import Literal, Any
 
 from rich.markdown import Markdown as md
 from ... import penglang as pl
@@ -194,6 +194,11 @@ class PenguinAdvancedCard:
         self.config["advanced card"]["title"] = " ".join("🐧" for _ in self.title)
 
     def _update_vars(self):
+        """
+        Updates the variables based on the config dictionary.
+        Returns:
+            None: in-place
+        """
         self.card = self.config.get("advanced card", {})
         self.body = self.card.get("body", [])
         self.title = self.card.get("title", "")
@@ -201,7 +206,16 @@ class PenguinAdvancedCard:
         self.cursor = self.card.get("cursor", "")
         self.pins = self.card.get("pins", {})
 
-    def _get_var(self, var: str, default=None):
+    def _get_var[T = None](self, var: str, default: T = None) -> Any | T:
+        """
+        Get variable from config dictionary. Not tied to dictionary.
+        Args:
+            var (str): name of variable.
+            default (Any | None): the default when the config doesn't exist.
+
+        Returns:
+
+        """
         self.card = self.config.get("advanced card", {})
         return self.card.get(var, default)
         
