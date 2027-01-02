@@ -14,10 +14,26 @@ class PenguinCounter:
     count: int
     interval: int
     def count_up(self, interval: int | None = None):
+        """
+        Count up interval from ``count``.
+        Args:
+            interval (int): The amount it goes up. When unsupplied, based on this object's set interval.
+
+        Returns:
+            None: in-place
+        """
         interval = interval or self.interval
         self.count += interval
 
     def count_down(self, interval: int | None = None):
+        """
+        Count down interval from ``count``.
+        Args:
+            interval (int): The amount it goes down. When unsupplied, based on this object's set interval.
+
+        Returns:
+            None: in-place
+        """
         interval = interval or self.interval
         self.count -= interval
 
